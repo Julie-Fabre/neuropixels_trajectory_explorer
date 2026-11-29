@@ -1291,22 +1291,20 @@ switch atlas_transform
         % DV more than AP, so 5.82 deg here gives the IBL 5 deg in the CCF.
         ap_rotation = 5.82;
 
-        % AP-dependent plane tilt from an in-skull MRI atlas. The single
+        % AP-dependent plane tilt from in-skull MRI atlases. The single
         % rotation above gives coronal planes tilted +5.0 deg in the CCF.
-        % The Duke DMBA (Mansour et al. 2025: in-skull MRI, template built
-        % independently of the CCF, bregma-lambda level from micro-CT),
-        % registered to the CCF region by region, gives ~+6 deg through the
-        % forebrain and midbrain, falling to ~+3 deg in the hindbrain. This
-        % table adds the difference (smoothed ~0.75 mm, held flat anterior of
-        % bregma +3.5, where the Duke olfactory bulb does not register, and
-        % beyond -7.5), pivoting about DV = 3 mm. Effect: <=0.1 mm AP at the
-        % dorsal/ventral brain surface. (Perens et al. 2023 gives ~1.5-2 deg
-        % less, but was registered to the CCF and places lambda ~0.7 mm
-        % further caudal on the brain.)
+        % The average of two in-skull MRI atlases levelled on bregma and
+        % lambda from micro-CT (Duke DMBA, Mansour et al. 2025; Perens et al.
+        % 2023), registered to the CCF region by region, gives ~+5.4 deg at
+        % the front, easing to ~+3.2 deg in the hindbrain (4.5 deg on
+        % average; CCF plane angles). This table adds the difference
+        % (smoothed ~0.75 mm, held flat anterior of bregma +3 and posterior of
+        % -7), pivoting about DV = 3 mm.
+        % See https://github.com/Julie-Fabre/awesome-neuropixels/blob/main/AtlasScaling.md
         plate_ap = -9:0.5:5; % bregma AP (mm)
-        tilt = [-2.562,-2.562,-2.562,-2.562,-2.562,-2.289,-2.069,-1.882, ...
-            -1.592,-1.094,-0.44,0.234,0.81,1.244,1.527,1.642,1.563,1.354, ...
-            1.228,1.376,1.734,2.038,2.015,1.509,0.556,-0.658,-1.337,-1.337,-1.337];
+        tilt = [-2.102,-2.102,-2.102,-2.102,-2.102,-2.036,-1.94,-1.767, ...
+            -1.502,-1.21,-0.972,-0.813,-0.704,-0.603,-0.472,-0.299,-0.119, ...
+            0.045,0.198,0.333,0.434,0.501,0.538,0.541,0.518,0.518,0.518,0.518,0.518];
         n = numel(plate_ap);
         atlas_warp.ap_grid = plate_ap;
         atlas_warp.tilt = tilt;
