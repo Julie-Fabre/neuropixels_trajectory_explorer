@@ -1285,34 +1285,16 @@ switch atlas_transform
         bregma_ccf = [570.5,520,44]; % [ML,AP,DV]
         % Scaling "Toronto MRI transform"
         scale = [0.952,1.031,0.885]; % [ML,AP,DV]
-        % Rotation from IBL estimate: ~5 deg between planned and histology
-        % probe angles, measured in the unscaled CCF (IBL et al. 2025, eLife,
-        % Fig 2f). The rotation is applied after the scaling, which squashes
-        % DV more than AP, so 5.82 deg here gives the IBL 5 deg in the CCF.
-        ap_rotation = 5.82;
-
-        % AP-dependent plane tilt from in-skull MRI atlases. The single
-        % rotation above gives coronal planes tilted +5.0 deg in the CCF.
-        % The average of two in-skull MRI atlases levelled on bregma and
-        % lambda from micro-CT (Duke DMBA, Mansour et al. 2025; Perens et al.
-        % 2023), registered to the CCF region by region, gives ~+5.4 deg at
-        % the front, easing to ~+3.2 deg in the hindbrain (4.5 deg on
-        % average; CCF plane angles). This table adds the difference
-        % (smoothed ~0.75 mm, held flat anterior of bregma +3 and posterior of
-        % -7), pivoting about DV = 3 mm.
+        % Rotation: tilt the CCF nose-up, applied after the scaling above.
+        % 5.3 deg here = 4.5 deg measured in the unscaled CCF (the CCF is
+        % ~13% taller in DV than a live brain): the brain-wide average tilt of
+        % two in-skull MRI atlases levelled on bregma and lambda from micro-CT
+        % (Duke DMBA, Mansour et al. 2025; Perens et al. 2023). A full
+        % average of the two maps (rescaled to this size, standard bregma)
+        % differs from this single tilt by <~0.15 mm. IBL probe tracks give
+        % ~5 deg in the CCF at bregma -2 (IBL et al. 2025, eLife, Fig 2f).
         % See https://github.com/Julie-Fabre/awesome-neuropixels/blob/main/AtlasScaling.md
-        plate_ap = -9:0.5:5; % bregma AP (mm)
-        tilt = [-2.102,-2.102,-2.102,-2.102,-2.102,-2.036,-1.94,-1.767, ...
-            -1.502,-1.21,-0.972,-0.813,-0.704,-0.603,-0.472,-0.299,-0.119, ...
-            0.045,0.198,0.333,0.434,0.501,0.538,0.541,0.518,0.518,0.518,0.518,0.518];
-        n = numel(plate_ap);
-        atlas_warp.ap_grid = plate_ap;
-        atlas_warp.tilt = tilt;
-        [atlas_warp.gML,atlas_warp.gDV] = deal(ones(1,n));
-        [atlas_warp.fDV,atlas_warp.hAP,atlas_warp.taper,atlas_warp.taper2, ...
-            atlas_warp.dML,atlas_warp.bulge] = deal(zeros(1,n));
-        atlas_warp.inv_ap_a = linspace(plate_ap(1)-3,plate_ap(end)+3,6000);
-        atlas_warp.inv_ap = atlas_warp.inv_ap_a;
+        ap_rotation = 5.3;
 
     case 'Paxinos'
         % Fit of CCF to Paxinos & Franklin 3rd ed (2007). Paxinos geometry
